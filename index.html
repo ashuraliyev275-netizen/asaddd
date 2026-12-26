@@ -3,90 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X va O</title>
+<title>Suhbat</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  body{margin:0;padding:20px;text-align:center;font-family:system-ui,sans-serif;
-    background:var(--tg-theme-bg-color,#12343b);color:var(--tg-theme-text-color,#fff)}
-  #doska{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:20px auto}
-  #doska button{aspect-ratio:1;font-size:52px;border:0;border-radius:14px;background:#8883;color:inherit}
-  #yangi{padding:14px 28px;font-size:17px;border:0;border-radius:10px;
-    background:var(--tg-theme-button-color,#e8a33d);color:var(--tg-theme-button-text-color,#10242a)}
+  *{box-sizing:border-box}
+  body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;font-family:system-ui,sans-serif;
+    background:var(--tg-theme-bg-color,#f1f5f9);color:var(--tg-theme-text-color,#102a43)}
+  #chat{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .x{max-width:85%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;background:#8882}
+  .men{align-self:flex-end;background:var(--tg-theme-button-color,#176b87);color:var(--tg-theme-button-text-color,#fff)}
+  .ai{align-self:flex-start}
+  footer{display:flex;gap:8px;padding:10px}
+  input{flex:1;min-width:0;font-size:16px;padding:12px;border-radius:12px;border:1px solid #8888}
+  button{font-size:16px;padding:0 16px;border:0;border-radius:12px;
+    background:var(--tg-theme-button-color,#176b87);color:var(--tg-theme-button-text-color,#fff)}
 </style>
 </head>
 <body>
-<h2 id="holat" aria-live="polite"></h2>
-<div id="hisob"></div>
-<div id="doska"></div>
-<button id="yangi">Yangi o'yin</button>
-<script>
-window.Telegram?.WebApp.expand();
-const $ = id => document.getElementById(id);
-const YUTUQ = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-let doska, tugadi, kutish, siz = 0, bot = 0;
-
-const golib = () => YUTUQ.map(([a,b,c]) => doska[a] && doska[a] === doska[b] && doska[b] === doska[c] ? doska[a] : "").find(x => x);
-
-const tugmalar = [...Array(9)].map((_, i) => {
-  const t = document.createElement("button");
-  t.setAttribute("aria-label", "Katak " + (i + 1));
-  t.onclick = () => yur(i);
-  $("doska").append(t);
-  return t;
-});
-
-function chiz(){
-  tugmalar.forEach((t, i) => t.textContent = doska[i] === "X" ? "❌" : doska[i] === "O" ? "⭕" : "");
-  $("hisob").textContent = `Siz: ${siz}   Bot: ${bot}`;
-}
-
-function tekshir(){
-  const g = golib();
-  if (!g && doska.includes("")) return false;
-  tugadi = true;
-  if (g === "X") siz++;
-  if (g === "O") bot++;
-  $("holat").textContent = g === "X" ? "🎉 Siz yutdingiz!" : g === "O" ? "🤖 Bot yutdi!" : "🤝 Durrang!";
-  chiz();
-  return true;
-}
-
-function botKatagi(){
-  const bosh = doska.map((v, i) => v ? -1 : i).filter(i => i >= 0);
-  for (const belgi of ["O", "X"])
-    for (const i of bosh){
-      doska[i] = belgi;
-      const g = golib();
-      doska[i] = "";
-      if (g) return i;
-    }
-  return bosh.includes(4) ? 4 : bosh[Math.floor(Math.random() * bosh.length)];
-}
-
-function yur(i){
-  if (tugadi || kutish || doska[i]) return;
-  doska[i] = "X";
-  chiz();
-  if (tekshir()) return;
-  $("holat").textContent = "Bot o'ylayapti...";
-  kutish = setTimeout(() => {
-    kutish = null;
-    doska[botKatagi()] = "O";
-    chiz();
-    if (!tekshir()) $("holat").textContent = "Sizning navbatingiz";
-  }, 350);
-}
-
-function boshla(){
-  clearTimeout(kutish);
-  kutish = null;
-  tugadi = false;
-  doska = Array(9).fill("");
-  $("holat").textContent = "Sizning navbatingiz";
-  chiz();
-}
-$("yangi").onclick = boshla;
-boshla();
-</script>
-</body>
-</html>
+<div id="chat" aria-live="polite"></div>
+<footer>
+  
